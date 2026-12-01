@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrera de Recursos Evaporíticos del Litio - UNSXX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-litio">
+
+  <div class="top-utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="utility-brand">UNSXX · Oferta Académica</span>
+      </div>
+      <div class="career-switcher" role="tablist" aria-label="Seleccionar carrera o programa">
+        <button type="button" class="career-tab active" data-career="litio" onclick="seleccionarCarrera('litio', this)">
+          Recursos Evaporíticos del Litio
+        </button>
+        <button type="button" class="career-tab" data-career="fisioterapia" onclick="seleccionarCarrera('fisioterapia', this)">
+          Fisioterapia y Kinesiología
+        </button>
+        <button type="button" class="career-tab" data-career="nuclear" onclick="seleccionarCarrera('nuclear', this)">
+          Medicina Nuclear
+        </button>
+        <button type="button" class="career-tab" data-career="biomedica" onclick="seleccionarCarrera('biomedica', this)">
+          Ing. Biomédica
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="emblem-ring">
+          <img id="careerLogo" src="logo.png" alt="Logo UNSXX" onerror="this.style.display='none'" />
+          <span id="careerBadge">LITIO</span>
+        </div>
+        <div class="brand-copy">
+          <span class="eyebrow" id="careerSubtitle">Universidad Nacional Siglo XX</span>
+          <h1 id="careerTitle">Carrera de Recursos Evaporíticos del Litio</h1>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <div class="search-pill">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar materia, campo, admisión..."
+            onkeyup="buscarContenido(event)"
+          />
+          <button type="button" class="search-submit" onclick="ejecutarBusqueda()">Buscar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sub-navbar" aria-label="Secciones del programa">
+    <div class="sub-nav-inner">
+      <div class="nav-links">
+        <button type="button" class="sub-nav-btn active" onclick="cambiarVista('inicio', this)">Inicio</button>
+        <button type="button" class="sub-nav-btn" onclick="cambiarVista('modalidades', this)">Modalidad de titulación y admisión</button>
+        <button type="button" class="sub-nav-btn" onclick="cambiarVista('campo', this)">Campo Ocupacional</button>
+        <button type="button" class="sub-nav-btn" onclick="cambiarVista('plan', this)">Plan de Estudios</button>
+      </div>
+      <button type="button" class="enroll-btn" onclick="abrirModal()">Inscríbete</button>
+    </div>
+  </nav>
+
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-visual">
+        <div class="media-frame">
+          <img id="carouselImg" src="cap.png" alt="Infraestructura UNSXX" />
+          <span class="slide-counter" id="slideCounter">1 / 3</span>
+          <button type="button" class="media-nav prev" onclick="cambiarSlide(-1)" aria-label="Imagen anterior">‹</button>
+          <button type="button" class="media-nav next" onclick="cambiarSlide(1)" aria-label="Siguiente imagen">›</button>
+          <div class="media-overlay-caption">
+            <span id="carouselCaption">Edificio Académico - Universidad Nacional Siglo XX</span>
+          </div>
+        </div>
+        <div class="carousel-dots" id="carouselDots" aria-label="Indicadores de galería"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-tag" id="heroTag">Ingeniería · Salares y Química Extractiva</span>
+        <h2 id="heroHeading">Recursos Evaporíticos de Litio</h2>
+        <p class="hero-lead" id="heroDescription"></p>
+
+        <div class="hero-highlights" id="heroHighlights"></div>
+
+        <div class="hero-actions">
+          <button type="button" class="primary-action" onclick="irAPlan()">Ver Plan de Estudios</button>
+          <button type="button" class="secondary-action" onclick="abrirModal()">Solicitar Información</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="view-inicio" class="tab-view active">
+    <div class="container">
+      <div class="heading-block">
+        <span class="section-kicker">Propuesta Académica</span>
+        <h2 id="whyHeading">¿Por qué estudiar Recursos Evaporíticos de Litio en la UNSXX?</h2>
+        <div class="heading-bar"></div>
+      </div>
+
+      <div class="reasons-layout">
+        <div class="reasons-col" id="reasonsLeft"></div>
+        <div class="reasons-col" id="reasonsRight"></div>
+        <aside class="feature-gallery" id="sidePhotos"></aside>
+      </div>
+    </div>
+  </main>
+
+  <section id="view-campo" class="tab-view">
+    <div class="container">
+      <div class="heading-block">
+        <span class="section-kicker">Inserción Profesional</span>
+        <h2>Campo Ocupacional</h2>
+        <div class="heading-bar"></div>
+      </div>
+    </div>
+
+    <div class="showcase-band accent-band">
+      <div class="showcase-inner">
+        <div class="showcase-text">
+          <span class="band-badge">Ámbito Productivo</span>
+          <h3 id="campoBand1Title">Industria Minera y Extractiva</h3>
+          <div class="surface-panel" id="campoBand1Text"></div>
+        </div>
+        <div class="showcase-media">
+          <img id="campoImg1" class="photo-rounded-circle" src="cap4.png" alt="Estudiantes en planta piloto" />
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase-band light-band">
+      <div class="showcase-inner flipped">
+        <div class="showcase-media">
+          <img id="campoImg2" class="photo-card-tall" src="cap5.png" alt="Laboratorio de química industrial" />
+        </div>
+        <div class="showcase-text">
+          <span class="band-badge dark">Procesos y Desarrollo</span>
+          <h3 id="campoBand2Title">Industria Química</h3>
+          <div class="bordered-panel" id="campoBand2Text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-modalidades" class="tab-view">
+    <div class="container">
+      <div class="heading-block">
+        <span class="section-kicker">Trayectoria Estudiantil</span>
+        <h2>Modalidades de Admisión y Titulación</h2>
+        <div class="heading-bar"></div>
+      </div>
+    </div>
+
+    <div class="showcase-band accent-band">
+      <div class="showcase-inner">
+        <div class="showcase-text">
+          <span class="band-badge">Ingreso</span>
+          <h3>Modalidades de Admisión</h3>
+          <div class="cards-stack" id="admisionList"></div>
+        </div>
+        <div class="showcase-media">
+          <img id="modalImg1" class="photo-card-tall" src="cap4.png" alt="Prácticas de laboratorio" />
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase-band light-band">
+      <div class="showcase-inner flipped">
+        <div class="showcase-media">
+          <img id="modalImg2" class="photo-card-tall" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=85" alt="Acto de colación de grado UNSXX" />
+        </div>
+        <div class="showcase-text">
+          <span class="band-badge dark">Graduación</span>
+          <h3>Modalidades de Titulación</h3>
+          <div class="cards-stack" id="titulacionList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-plan" class="tab-view">
+    <div class="container">
+      <div class="heading-block">
+        <span class="section-kicker">Estructura Curricular</span>
+        <h2>Plan de Estudios</h2>
+        <div class="heading-bar"></div>
+      </div>
+    </div>
+
+    <div id="curriculumContainer"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-block">
+        <h3>Contactos</h3>
+        <div class="footer-box" id="footerContact"></div>
+      </div>
+
+      <div class="footer-block">
+        <h3>Días de atención</h3>
+        <div class="footer-box">
+          <strong>Lunes a Viernes</strong><br />
+          8:00 a 12:00 hrs.<br />
+          14:00 a 18:00 hrs.
+        </div>
+
+        <div class="social-row">
+          <a href="#facebook" class="social-btn" title="Facebook">f</a>
+          <a href="#telegram" class="social-btn" title="Telegram">✈</a>
+          <a href="#whatsapp" class="social-btn" title="WhatsApp">W</a>
+          <a href="#instagram" class="social-btn" title="Instagram">📷</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="inscripcionModal" onclick="cerrarModalFondo(event)">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <h3>Pre-Inscripción en Línea</h3>
+          <p id="modalCareerSubtitle">Carrera de Recursos Evaporíticos del Litio - UNSXX</p>
+        </div>
+        <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <form onsubmit="enviarInscripcion(event)">
+        <div class="field">
+          <label for="inscNombre">Nombre Completo</label>
+          <input id="inscNombre" type="text" required placeholder="Ej. Valeria Mamani Choque" />
+        </div>
+        <div class="field">
+          <label for="inscCI">Cédula de Identidad</label>
+          <input id="inscCI" type="text" required placeholder="Ej. 8541230 Pt." />
+        </div>
+        <div class="field">
+          <label for="inscModalidad">Modalidad de Admisión</label>
+          <select id="inscModalidad"></select>
+        </div>
+        <div class="field">
+          <label for="inscTelefono">Número de Celular / WhatsApp</label>
+          <input id="inscTelefono" type="tel" required placeholder="Ej. 72450000" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="ghost-btn" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="enroll-btn">Enviar Solicitud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const carreras = {
+      litio: {
+        themeClass: "theme-litio",
+        logo: "logo.png",
+        badge: "LITIO",
+        heroTag: "Ingeniería · Salares y Química Extractiva",
+        title: "Carrera de Recursos Evaporíticos del Litio",
+        subtitle: "Universidad Nacional Siglo XX",
+        heroHeading: "Recursos Evaporíticos de Litio",
+        heroDescription: "La Ingeniería en Recursos Evaporíticos de Litio es la rama de la ingeniería dedicada al estudio, prospección, extracción, procesamiento e industrialización de los recursos contenidos en salares y salmueras. Su enfoque abarca la química extractiva, el refinamiento de litio y otros derivados de valor económico (como potasio, boro y magnesio), y el desarrollo de tecnologías sostenibles para la producción de baterías de energía limpia y almacenamiento energético.",
+        highlights: [
+          { label: "Enfoque", value: "Salares, Salmueras y Derivados" },
+          { label: "Práctica", value: "Laboratorio y Campo" },
+          { label: "Sede", value: "Llallagua · UNSXX" }
+        ],
+        whyHeading: "¿Por qué estudiar Recursos Evaporíticos de Litio en la UNSXX?",
+        slides: [
+          {
+            src: "cap.png",
+            caption: "Edificio Académico - Universidad Nacional Siglo XX"
+          },
+          {
+            src: "cap2.png",
+            caption: "Laboratorios de Ingeniería UNSXX"
+          },
+          {
+            src: "cap3.png",
+            caption: "Campus Universitario Llallagua"
+          }
+        ],
+        reasonsLeft: [
+          {
+            title: "Ubicación Estratégica y Acceso a Recursos",
+            text: "La UNSXX está situada en Bolivia, un país que posee una de las mayores reservas de litio en el mundo, especialmente en el Salar de Uyuni. Esta cercanía a los recursos permite que los estudiantes de esta carrera tengan acceso directo a investigaciones, prácticas de campo y proyectos en una de las mayores reservas de litio globales."
+          },
+          {
+            title: "Docentes Altamente Calificados",
+            text: "La UNSXX cuenta con un cuerpo docente con amplia experiencia en ingeniería química, procesos extractivos e investigación científica aplicada, lo que garantiza una formación académica de calidad, rigurosa y actualizada frente a los retos tecnológicos del país."
+          }
+        ],
+        reasonsRight: [
+          {
+            title: "Formación en una Industria Clave para el Futuro",
+            text: "Con la transición hacia energías renovables y la creciente demanda de baterías de litio para vehículos eléctricos y almacenamiento de energía, la industria del litio se ha convertido en un pilar fundamental para el futuro energético. La UNSXX forma ingenieros preparados para liderar este sector, capacitados en técnicas de extracción y procesamiento de litio de manera sustentable."
+          },
+          {
+            title: "Docentes Especializados y Experiencia Práctica",
+            text: "La carrera cuenta con docentes expertos y programas orientados a la práctica, combinando teoría y experiencia en laboratorio. Los estudiantes aprenden sobre procesos de evaporación, técnicas de extracción sostenible y métodos de refinación del litio, integrando conocimientos de química, minería y tecnología avanzada."
+          }
+        ],
+        sidePhotos: [
+          {
+            src: "cap2.png",
+            alt: "Laboratorios de Ingeniería UNSXX"
+          },
+          {
+            src: "cap3.png",
+            alt: "Campus Universitario Llallagua"
+          }
+        ],
+        campo: {
+          band1Title: "Industria Minera y Extractiva",
+          band1Html: `
+            <p><strong>Operación y Gestión de Plantas:</strong> Supervisión y manejo de plantas de extracción y procesamiento de litio y otros minerales evaporíticos.</p>
+            <p><strong>Diseño y Optimización de Procesos:</strong> Desarrollo y mejora de procesos para la extracción y producción de litio, asegurando la eficiencia y sostenibilidad.</p>
+          `,
+          img1: {
+            src: "cap4.png",
+            alt: "Estudiantes en planta piloto"
+          },
+          band2Title: "Industria Química",
+          band2Html: `
+            <p><strong>Producción de Compuestos Químicos:</strong> Desarrollo y supervisión de la producción de diferentes sales y compuestos derivados del litio utilizados en diversas aplicaciones industriales.</p>
+            <p><strong>Investigación y Desarrollo (I+D):</strong> Innovación y mejora de productos y procesos químicos relacionados con el litio.</p>
+          `,
+          img2: {
+            src: "cap5.png",
+            alt: "Laboratorio de química industrial"
+          }
+        },
+        modalidades: {
+          admision: [
+            "Prueba de Suficiencia Académica (PSA).",
+            "El Curso Pre Universitario (CPU).",
+            "Admisión Especial (Excelencia Académica, Cultura y Deporte).",
+            "Admisión por Convenios (Administrado por Dirección General de Extensión)."
+          ],
+          titulacion: [
+            "Tesis de Grado.",
+            "Proyecto de Grado.",
+            "Trabajo Dirigido.",
+            "Excelencia Académica."
+          ],
+          img1: {
+            src: "cap4.png",
+            alt: "Prácticas de laboratorio"
+          },
+          img2: {
+            src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=85",
+            alt: "Acto de colación de grado UNSXX"
+          }
+        },
+        plan: [
+          {
+            periodo: "PRIMER AÑO",
+            materias: [
+              ["ÁLGEBRA SUPERIOR Y LINEAL", 4, 0, 4],
+              ["CÁLCULO I - II", 4, 0, 4],
+              ["FÍSICA Y LABORATORIO", 2, 2, 4],
+              ["QUÍMICA GENERAL E INORGÁNICA", 2, 2, 4],
+              ["GEOLOGÍA GENERAL Y FÍSICA", 2, 2, 4],
+              ["PROGRAMACIÓN PARA INGENIERÍA", 2, 2, 4],
+              ["QUÍMICA ORGÁNICA GENERAL", 2, 2, 4],
+              ["METODOLOGÍA DE LA INVESTIGACIÓN", 2, 2, 4],
+              ["HISTORIA DEL MOVIMIENTO OBRERO I", 1, 1, 2],
+              ["FILOSOFÍA", 1, 1, 2],
+              ["INGLÉS TÉCNICO I", 1, 1, 2]
+            ]
+          },
+          {
+            periodo: "SEGUNDO AÑO",
+            materias: [
+              ["ECUACIONES DIFERENCIALES", 3, 1, 4],
+              ["QUÍMICA ANALÍTICA (CUANTITATIVA / CUALITATIVA)", 4, 2, 6],
+              ["BALANCE DE MATERIA Y ENERGÍA", 2, 2, 4],
+              ["FISICOQUÍMICA Y TERMODINÁMICA", 4, 2, 6],
+              ["TECNOLOGÍA DE RECURSOS EVAPORÍTICOS", 3, 3, 6],
+              ["ESTADÍSTICA Y MÉTODOS NUMÉRICOS", 2, 2, 4],
+              ["ECONOMÍA POLÍTICA", 1, 1, 2],
+              ["HISTORIA DEL MOVIMIENTO OBRERO II", 1, 1, 2],
+              ["INGLÉS TÉCNICO II", 1, 1, 2]
+            ]
+          }
+        ],
+        contactoHtml: `
+          Universidad Nacional "Siglo XX"<br />
+          Llallagua, Norte Potosí – Bolivia<br /><br />
+          <strong>Informaciones:</strong> Carrera de Recursos Evaporíticos del Litio - UNSXX
+        `,
+        placeholders: { nombre: "Ej. Valeria Mamani Choque", telefono: "Ej. 72450000" },
+        keywords: {
+          plan: ["plan", "materia", "ano", "calculo", "quimica", "evaporiticos", "termodinamica", "balance"],
+          campo: ["campo", "minera", "extractiva", "quimica", "planta", "laboratorio"],
+          modalidades: ["admision", "titulacion", "tesis", "proyecto", "psa", "cpu", "dirigido"]
+        }
+      },
+
+      fisioterapia: {
+        themeClass: "theme-fisioterapia",
+        logo: "logo2.png",
+        badge: "FISIOTERAPIA",
+        heroTag: "Ciencias de la Salud · Rehabilitación",
+        title: "Carrera de Fisioterapia y Kinesiología",
+        subtitle: "Universidad Nacional Siglo XX",
+        heroHeading: "Fisioterapia y Kinesiología",
+        heroDescription: "Fisioterapia y Kinesiología es la disciplina de la salud dedicada al estudio del movimiento humano, la prevención de disfunciones físicas, y la evaluación y rehabilitación integral de pacientes. Utiliza agentes físicos (calor, frío, luz, electricidad), terapia manual, ejercicio terapéutico y tecnología médica para recuperar la movilidad, aliviar el dolor y mejorar la calidad de vida.",
+        highlights: [
+          { label: "Área", value: "Ciencias de la Salud" },
+          { label: "Modalidad", value: "Práctica Clínica" },
+          { label: "Graduación", value: "Internado Rotatorio" }
+        ],
+        whyHeading: "¿Por qué estudiar Fisioterapia y Kinesiología en la UNSXX?",
+        slides: [
+          { src: "cap6.png", caption: "Carrera de Fisioterapia y Kinesiología - UNSXX" },
+          { src: "cap7.png", caption: "Práctica Clínica y Rehabilitación Física" },
+          { src: "cap8.png", caption: "Evaluación y Recuperación Funcional" }
+        ],
+        reasonsLeft: [
+          {
+            title: "Formación Integral y Humanista",
+            text: "La UNSXX combina sólida teoría en biomecánica y salud con un enfoque científico y humanista, preparando profesionales capacitados para la prevención, evaluación y rehabilitación física del paciente."
+          },
+          {
+            title: "Docentes Altamente Calificados",
+            text: "La carrera cuenta con un equipo docente altamente calificado, con experiencia en fisioterapia, rehabilitación y kinesiología, que garantiza una formación actualizada y de calidad."
+          }
+        ],
+        reasonsRight: [
+          {
+            title: "Práctica Clínica Temprana",
+            text: "La UNSXX brinda una formación práctica desde los primeros semestres, permitiendo a los estudiantes aplicar sus conocimientos en escenarios reales y con atención individualizada a cada paciente."
+          },
+          {
+            title: "Infraestructura Moderna",
+            text: "La universidad ofrece laboratorios de biomecánica, salas de rehabilitación y equipamiento moderno, proporcionando un entorno propicio para el aprendizaje y el desarrollo de habilidades prácticas."
+          }
+        ],
+        sidePhotos: [
+          { src: "cap7.png", alt: "Práctica clínica en fisioterapia" },
+          { src: "cap8.png", alt: "Evaluación y rehabilitación física" }
+        ],
+        campo: {
+          band1Title: "Entornos Clínicos, Hospitalarios y Deportivos",
+          band1Html: `
+            <p><strong>Clínicas y hospitales:</strong> Participan en la rehabilitación de pacientes con lesiones musculoesqueléticas, neurológicas, cardiovasculares y respiratorias, trabajando en la recuperación funcional y en la mejora de la calidad de vida.</p>
+            <p><strong>Centros de rehabilitación:</strong> Se especializan en la atención de personas con discapacidad física o motora, ayudando a mejorar su movilidad y autonomía.</p>
+            <p><strong>Deporte y actividad física:</strong> Trabajan con atletas y equipos deportivos en la prevención, tratamiento y rehabilitación de lesiones deportivas, así como en la optimización del rendimiento físico.</p>
+          `,
+          img1: { src: "cap9.png", alt: "Atención terapéutica a paciente" },
+          band2Title: "Práctica Privada, Salud Ocupacional y Geriatría",
+          band2Html: `
+            <p><strong>Consultorios privados:</strong> Pueden abrir su propia consulta para ofrecer servicios de rehabilitación y fisioterapia a pacientes con diversas condiciones.</p>
+            <p><strong>Instituciones educativas y centros comunitarios:</strong> Colaboran en la promoción de la salud física y la prevención de lesiones, a través de programas de educación postural, ergonomía y actividades de bienestar.</p>
+            <p><strong>Geriatría:</strong> Intervienen en el tratamiento de personas mayores, ayudándolas a mantener su movilidad, fuerza y equilibrio, mejorando su independencia y calidad de vida.</p>
+            <p><strong>Salud ocupacional:</strong> Se desempeñan en empresas para prevenir lesiones laborales, diseñando programas de ergonomía y bienestar para los trabajadores.</p>
+          `,
+          img2: { src: "cap10.png", alt: "Actividades de rehabilitación y bienestar" }
+        },
+        modalidades: {
+          admision: [
+            "Prueba de Suficiencia Académica.",
+            "Admisión Especial (Excelencia Académica, Cultura y Deporte).",
+            "Admisión por Convenios (Administrado por Dirección General de Extensión)."
+          ],
+          titulacion: [
+            "Internado Rotatorio"
+          ],
+          img1: { src: "cap11.png", alt: "Aula académica de Fisioterapia" },
+          img2: { src: "cap12.png", alt: "Formación e internado en salud" }
+        },
+        plan: [
+          {
+            periodo: "PRIMER AÑO",
+            materias: [
+              ["ANATOMÍA HUMANA", 2, 4, 6],
+              ["HISTOLOGÍA", 2, 3, 5],
+              ["BIOÉTICA", 2, 0, 2],
+              ["FISIOTERAPIA I", 2, 2, 4],
+              ["SALUD PÚBLICA Y BIOESTADÍSTICA", 2, 0, 2],
+              ["EMBRIOLOGÍA", 2, 0, 2],
+              ["METODOLOGÍA DE LA INVESTIGACIÓN", 2, 1, 3],
+              ["IDIOMA NATIVO TÉCNICO I", 2, 0, 2],
+              ["HISTORIA DEL MOVIMIENTO OBRERO", 2, 0, 2],
+              ["FILOSOFÍA", 2, 0, 2]
+            ]
+          },
+          {
+            periodo: "SEGUNDO AÑO",
+            materias: [
+              ["FISIOLOGÍA", 4, 2, 6],
+              ["BIOMECÁNICA Y KINESIOLOGÍA", 2, 2, 4],
+              ["ELECTROTERAPIA", 2, 2, 4],
+              ["MOVILIDAD Y TERAPIA CINÉTICA", 2, 2, 4],
+              ["KINESIOLOGÍA", 2, 2, 4],
+              ["BIOPATOLOGÍA", 2, 0, 2],
+              ["FISIOTERAPIA II", 4, 2, 6],
+              ["IDIOMA NATIVO TÉCNICO II", 2, 0, 2],
+              ["HISTORIA DEL MOVIMIENTO OBRERO II", 2, 0, 2],
+              ["ECONOMÍA POLÍTICA", 2, 0, 2]
+            ]
+          },
+          {
+            periodo: "TERCER AÑO",
+            materias: [
+              ["FISIOTERAPIA III", 2, 2, 4],
+              ["FARMACOLOGÍA Y SINERGÉTICA", 4, 0, 4],
+              ["FISIOTERAPIA Y KINESIOLOGÍA TRAUMATOLÓGICA Y ORTOPEDIA", 2, 2, 4],
+              ["PSICOLOGÍA GENERAL Y EVOLUTIVA", 2, 0, 2],
+              ["FISIOTERAPIA Y KINESIOTERAPIA PEDIÁTRICA", 2, 2, 4],
+              ["RADIOLOGÍA Y IMAGENOLOGÍA", 2, 2, 4],
+              ["TÉCNICAS KINÉSICAS", 2, 2, 4],
+              ["FORMACIÓN SOCIAL BOLIVIANA", 2, 0, 2],
+              ["LEGISLACIÓN SOCIAL BOLIVIANA", 2, 0, 2],
+              ["POLÍTICA NACIONAL", 2, 0, 2]
+            ]
+          },
+          {
+            periodo: "CUARTO AÑO",
+            materias: [
+              ["FISIOTERAPIA IV", 2, 2, 4],
+              ["MEMBRANAS Y APARATOS DE SALUD", 2, 2, 4],
+              ["FISIOTERAPIA Y KINESIOLOGÍA CARDIORESPIRATORIA", 2, 2, 4],
+              ["FISIOTERAPIA Y GINESIOLOGÍA DE MATERNIDAD Y UTERINA", 2, 2, 4],
+              ["KINESIOLOGÍA DEPORTIVA", 2, 2, 4],
+              ["SALUD COMUNITARIA", 2, 2, 4],
+              ["FISIOTERAPIA Y KINESIOLOGÍA NEUROLÓGICA", 2, 2, 4],
+              ["ÉTICA Y DEONTOLOGÍA", 2, 2, 4],
+              ["POLÍTICA ECONÓMICA NACIONAL", 2, 0, 2],
+              ["MEDICINA FÍSICA", 2, 2, 4],
+              ["SEMIOLOGÍA", 2, 0, 2]
+            ]
+          }
+        ],
+        contactoHtml: `
+          Edif. Central distrito Siglo XX<br />
+          Ex centro Juvenil<br /><br />
+          <strong>Teléfono:</strong> 72457626 / 5822402
+        `,
+        placeholders: { nombre: "Ej. Carla Mendoza Quispe", telefono: "Ej. 72457626" },
+        keywords: {
+          plan: ["plan", "materia", "anatomia", "fisioterapia", "ano", "kinesiologia", "electroterapia"],
+          campo: ["campo", "clinica", "rehabilitacion", "deporte", "geriatria", "consultorio", "ocupacional"],
+          modalidades: ["admision", "titulacion", "internado", "suficiencia", "convenios"]
+        }
+      },
+
+      nuclear: {
+        themeClass: "theme-nuclear",
+        logo: "logo3.png",
+        badge: "MED. NUCLEAR",
+        heroTag: "Imagenología y Tecnología Médica",
+        title: "Carrera de Medicina Nuclear",
+        subtitle: "Universidad Nacional Siglo XX",
+        heroHeading: "Medicina Nuclear",
+        heroDescription: "La Medicina Nuclear es una especialidad médica y tecnológica que utiliza pequeñas cantidades de sustancias radiactivas (radiofármacos) para el diagnóstico, tratamiento e investigación de diversas enfermedades, permitiendo evaluar el funcionamiento molecular y metabólico de los órganos en tiempo real.",
+        highlights: [
+          { label: "Especialidad", value: "Diagnóstico e Imagen" },
+          { label: "Régimen", value: "6 Semestres" },
+          { label: "Campo", value: "Hospitales y PET" }
+        ],
+        whyHeading: "¿Por qué estudiar Medicina Nuclear en la UNSXX?",
+        slides: [
+          { src: "cap13.png", caption: "Medicina Nuclear - Universidad Nacional Siglo XX" },
+          { src: "cap14.png", caption: "Equipo y Prácticas de Medicina Nuclear UNSXX" },
+          { src: "cap15.png", caption: "Capacitación Académica en Medicina Nuclear" }
+        ],
+        reasonsLeft: [
+          {
+            title: "Formación Integral y Humanista",
+            text: "La UNSXX tiene un enfoque en ciencias de la salud y proporciona formación integral en áreas que incluyen radiología, radiofarmacia, imagenología y tratamiento con radiación, preparándote para el uso clínico de la tecnología nuclear."
+          },
+          {
+            title: "Acceso a Tecnología Avanzada",
+            text: "La universidad busca estar a la vanguardia en tecnología médica, por lo que los estudiantes tienen la oportunidad de practicar en laboratorios equipados con tecnologías de diagnóstico por imagen y radioisótopos, lo que es clave para el campo de la Medicina Nuclear."
+          }
+        ],
+        reasonsRight: [
+          {
+            title: "Carrera en Expansión",
+            text: "La Medicina Nuclear es una especialidad médica en rápido crecimiento. Esta disciplina utiliza pequeñas cantidades de material radiactivo para diagnosticar y tratar diversas enfermedades, como cáncer, trastornos cardíacos y neurológicos. Estudiar en este campo te posiciona en una rama innovadora de la medicina."
+          },
+          {
+            title: "Alta Demanda de Especialistas",
+            text: "Los profesionales de Medicina Nuclear son muy valorados en hospitales y clínicas, tanto del sector público como privado, debido a la creciente necesidad de diagnósticos y tratamientos avanzados en enfermedades crónicas y complejas."
+          }
+        ],
+        sidePhotos: [
+          { src: "cap14.png", alt: "Equipo de Medicina Nuclear UNSXX" },
+          { src: "cap15.png", alt: "Capacitación académica en Medicina Nuclear" }
+        ],
+        campo: {
+          band1Title: "Hospitales, Centros Médicos e Investigación",
+          band1Html: `
+            <p><strong>Hospitales y centros médicos:</strong> Los técnicos en medicina nuclear pueden trabajar en hospitales y centros médicos (públicos y privados) especializados en el diagnóstico y tratamiento de enfermedades utilizando imágenes nucleares. Pueden colaborar en la realización de escáneres, pruebas de medicina nuclear y procedimientos terapéuticos.</p>
+            <p><strong>Institutos de investigación:</strong> Los T.U.S. en Medicina Nuclear pueden trabajar en institutos de investigación que se especializan en el desarrollo de nuevas técnicas y tecnologías en medicina nuclear.</p>
+          `,
+          img1: { src: "cap16.png", alt: "Diagnóstico por imagen y tomografía" },
+          band2Title: "Estudios Clínicos, Industria Farmacéutica y Radioterapia",
+          band2Html: `
+            <p>Pueden participar en estudios clínicos y colaborar en la investigación de nuevas aplicaciones y tratamientos basados en medicina nuclear.</p>
+            <p><strong>Industria farmacéutica:</strong> Algunas empresas farmacéuticas desarrollan radiofármacos y otros productos relacionados con la medicina nuclear. Los técnicos en medicina nuclear pueden contribuir en la producción y control de calidad de estos productos, así como en su distribución y uso adecuado.</p>
+            <p><strong>Centros de radioterapia:</strong> Los técnicos en medicina nuclear pueden trabajar en centros de radioterapia que utilizan técnicas de medicina nuclear para el tratamiento del cáncer. Pueden ayudar en la planificación, administración y seguimiento de las terapias de radiación.</p>
+          `,
+          img2: { src: "cap17.png", alt: "Atención clínica y radioterapia" }
+        },
+        modalidades: {
+          admision: [
+            "Prueba de Suficiencia Académica (PSA).",
+            "El Curso Pre Universitario (CPU).",
+            "Admisión Especial (Excelencia Académica, Cultura y Deporte).",
+            "Admisión por Convenios (Administrado por Dirección General de Extensión)."
+          ],
+          titulacion: [
+            "Pasantía",
+            "Monografía",
+            "Proyecto de Grado",
+            "Excelencia Académica"
+          ],
+          img1: { src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=85", alt: "Estudiantes de Medicina Nuclear" },
+          img2: { src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=85", alt: "Graduación en Medicina Nuclear UNSXX" }
+        },
+        plan: [
+          {
+            periodo: "PRIMER SEMESTRE",
+            materias: [
+              ["FÍSICA I", 2, 2, 4],
+              ["QUÍMICA GENERAL", 2, 2, 4],
+              ["MATEMÁTICAS I", 2, 2, 4],
+              ["FUNDAMENTOS DE LA TECNOLOGÍA NUCLEAR APLICADA", 2, 2, 4],
+              ["ANATOMÍA, FISIOLOGÍA Y PATOLOGÍA I", 2, 2, 4],
+              ["METODOLOGÍA DE LA INVESTIGACIÓN APLICADA", 2, 2, 4],
+              ["HISTORIA DEL MOVIMIENTO OBRERO", 2, 0, 2],
+              ["FILOSOFÍA", 2, 0, 2],
+              ["INGLÉS TÉCNICO I", 1, 1, 2]
+            ]
+          },
+          {
+            periodo: "SEGUNDO SEMESTRE",
+            materias: [
+              ["FÍSICA II", 2, 2, 4],
+              ["QUÍMICA INORGÁNICA Y BIOQUÍMICA", 2, 2, 4],
+              ["MATEMÁTICAS II", 2, 2, 4],
+              ["TERAPIA RADIANTE", 2, 2, 4],
+              ["ANATOMÍA, FISIOLOGÍA Y PATOLOGÍA II", 2, 2, 4],
+              ["RADIOFARMACIA Y PROTECCIÓN RADIOLÓGICA", 2, 2, 4]
+            ]
+          },
+          {
+            periodo: "TERCER SEMESTRE",
+            materias: [
+              ["FÍSICA III", 2, 2, 4],
+              ["INSTRUMENTACIÓN Y EQUIPO RADIOLÓGICO", 2, 2, 4],
+              ["MEDICINA NUCLEAR Y MEDICINA", 2, 2, 4],
+              ["RADIOBIOLOGÍA Y ONCOLOGÍA MOLECULAR", 2, 2, 4],
+              ["RADIOFARMACOLOGÍA NUCLEAR", 2, 2, 4],
+              ["INFORMÁTICA APLICADA", 2, 2, 4],
+              ["HISTORIA DEL MOVIMIENTO OBRERO II", 2, 0, 2],
+              ["ECONOMÍA POLÍTICA", 2, 0, 2],
+              ["INGLÉS TÉCNICO II", 1, 1, 2]
+            ]
+          },
+          {
+            periodo: "CUARTO SEMESTRE",
+            materias: [
+              ["FÍSICA IV", 2, 2, 4],
+              ["TÉCNICAS FÍSICAS Y DE IMAGEN", 2, 2, 4],
+              ["ÉTICA Y BIOÉTICA", 2, 2, 4],
+              ["ONCOLOGÍA Y EPIDEMIOLOGÍA", 2, 2, 4],
+              ["DOSIMETRÍA EN RADIOTERAPIA", 2, 2, 4],
+              ["PROCESAMIENTO DE DATOS Y RECONSTRUCCIÓN DE IMÁGENES", 2, 2, 4]
+            ]
+          },
+          {
+            periodo: "QUINTO SEMESTRE",
+            materias: [
+              ["DIAGNÓSTICO POR IMAGEN EN MEDICINA NUCLEAR", 2, 2, 4],
+              ["TOMOGRAFÍA POR EMISIÓN DE POSITRONES (PET)", 2, 2, 4],
+              ["TRATAMIENTO DE RADIOISÓTOPOS EN MEDICINA NUCLEAR", 2, 2, 4],
+              ["APLICACIONES CLÍNICAS EN MEDICINA NUCLEAR", 2, 2, 4],
+              ["INSTRUMENTACIÓN Y TÉCNICAS AVANZADAS EN MEDICINA NUCLEAR", 2, 2, 4],
+              ["PRÁCTICA PROFESIONAL EN MEDICINA NUCLEAR", 2, 2, 4],
+              ["FORMACIÓN SOCIAL BOLIVIANA", 2, 0, 2],
+              ["LEGISLACIÓN SOCIAL BOLIVIANA", 2, 0, 2]
+            ]
+          },
+          {
+            periodo: "SEXTO SEMESTRE",
+            materias: [
+              ["TALLER DE MODALIDAD DE GRADO / INTERNADO ROTATORIO", 6, 4, 10]
+            ]
+          }
+        ],
+        contactoHtml: `
+          Plaza 6 de agosto acera norte frente al parque central, edificio centro de eventos académicos de la Universidad Nacional "Siglo XX".<br />
+          Llallagua Norte Potosí Bolivia.<br /><br />
+          <strong>Teléfono:</strong> 71153374<br />
+          <strong>Correo:</strong> danciperbal@gmail.com
+        `,
+        placeholders: { nombre: "Ej. Marco Antonio Condori", telefono: "Ej. 71153374" },
+        keywords: {
+          plan: ["plan", "materia", "semestre", "fisica", "pet", "radiofarmacia", "dosimetria", "radioterapia"],
+          campo: ["campo", "hospital", "radioterapia", "farmaceutica", "investigacion", "escanner"],
+          modalidades: ["admision", "titulacion", "pasantia", "monografia", "psa", "cpu"]
+        }
+      },
+
+      biomedica: {
+        themeClass: "theme-biomedica",
+        logo: "logo4.png",
+        badge: "BIOMÉDICA",
+        heroTag: "Ingeniería · Bioinstrumentación y Salud",
+        title: "Carrera de Ing. Biomédica",
+        subtitle: "Universidad Nacional Siglo XX",
+        heroHeading: "Ing. Biomédica",
+        heroDescription: "La Ingeniería Biomédica es la disciplina que integra los principios de la ingeniería, la tecnología y el diseño con las ciencias de la salud y la biología. Su objetivo es desarrollar, mantener, optimizar e innovar en equipos médicos, prótesis, sistemas de diagnóstico por imagen, bioinstrumentación y software médico para mejorar la atención, el diagnóstico y el tratamiento de los pacientes.",
+        highlights: [
+          { label: "Disciplina", value: "Ingeniería y Salud" },
+          { label: "Áreas", value: "Equipos y Prótesis" },
+          { label: "Sede", value: "Edif. 1ro de Mayo · Piso 6" }
+        ],
+        whyHeading: "¿Por qué estudiar Ing. Biomédica en la UNSXX?",
+        slides: [
+          { src: "cap18.png", caption: "Carrera de Ing. Biomédica - UNSXX" },
+          { src: "cap19.png", caption: "Prácticas en Equipo Biomédico" },
+          { src: "cap20.png", caption: "Laboratorio y Equipamiento Técnico" }
+        ],
+        reasonsLeft: [
+          {
+            title: "Formación en un Campo de Alto Impacto Social y de Salud",
+            text: "La Ingeniería Biomédica es una carrera que busca mejorar la calidad de vida de las personas, desarrollando tecnología para diagnóstico, tratamiento y rehabilitación."
+          },
+          {
+            title: "Docentes Altamente Calificados",
+            text: "La UNSXX cuenta con profesores y especialistas en ingeniería, salud y tecnología biomédica. Además, los estudiantes tienen acceso a laboratorios y prácticas donde pueden trabajar con dispositivos médicos, tecnologías de diagnóstico y equipos de rehabilitación. Este enfoque práctico permite aplicar los conocimientos teóricos en situaciones reales."
+          }
+        ],
+        reasonsRight: [
+          {
+            title: "Enfoque en el Desarrollo Local y Nacional",
+            text: "La universidad se enfoca en formar ingenieros biomédicos que respondan a las necesidades del sistema de salud en Bolivia y la región, donde existe una creciente demanda de tecnologías médicas accesibles. Los estudiantes pueden participar en proyectos que buscan soluciones tecnológicas para problemas de salud en áreas de difícil acceso o con limitaciones en infraestructura médica."
+          },
+          {
+            title: "Vinculación con Instituciones de Salud y el Sector Público",
+            text: "La UNSXX trabaja en colaboración con hospitales, clínicas y centros de investigación, lo cual abre oportunidades para prácticas profesionales y proyectos de desarrollo conjunto. Esto facilita el acceso a experiencias de campo y permite que los estudiantes desarrollen contactos en el ámbito de la salud."
+          }
+        ],
+        sidePhotos: [
+          { src: "cap19.png", alt: "Prácticas en equipo biomédico" },
+          { src: "cap20.png", alt: "Laboratorio y equipamiento técnico" }
+        ],
+        campo: {
+          band1Title: "Industria de Dispositivos Médicos",
+          band1Html: `
+            <p><strong>Diseño y Desarrollo de Dispositivos:</strong> Trabajar en el diseño, desarrollo y prueba de dispositivos médicos como marcapasos, prótesis, máquinas de diálisis, y más.</p>
+            <p><strong>Control de Calidad:</strong> Asegurar que los dispositivos cumplan con los estándares de calidad y seguridad.</p>
+            <p><strong>Regulación y Cumplimiento:</strong> Asegurar que los productos cumplan con las regulaciones locales e internacionales, como las de la FDA o la CE.</p>
+          `,
+          img1: { src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=85", alt: "Diseño y ensamblaje de dispositivos biomédicos" },
+          band2Title: "Investigación y Desarrollo",
+          band2Html: `
+            <p><strong>Investigación Biomédica:</strong> Conducir investigaciones para el desarrollo de nuevos materiales biomédicos, técnicas de diagnóstico, tratamientos y dispositivos.</p>
+            <p><strong>Biotecnología:</strong> Desarrollar productos y procesos biotecnológicos, como tejidos artificiales y sistemas de liberación de medicamentos.</p>
+            <p><strong>Diseño de Prótesis y Órtesis:</strong> Crear y mejorar prótesis y órtesis para mejorar la calidad de vida de los pacientes.</p>
+          `,
+          img2: { src: "cap21.png", alt: "Investigación y desarrollo de prótesis y órtesis" }
+        },
+        modalidades: {
+          admision: [
+            "Prueba de Suficiencia Académica (PSA).",
+            "El Curso Pre Universitario (CPU).",
+            "Admisión Especial (Excelencia Académica, Cultura y Deporte).",
+            "Admisión por Convenios (Administrado por Dirección General de Extensión)."
+          ],
+          titulacion: [
+            "Tesis de Grado.",
+            "Proyecto de Grado.",
+            "Trabajo Dirigido.",
+            "Excelencia Académica."
+          ],
+          img1: { src: "cap22.png", alt: "Sesión académica en Ing. Biomédica" },
+          img2: { src: "cap23.png", alt: "Estudiantes y laboratorio de Biomédica" }
+        },
+        plan: [
+          {
+            periodo: "PRIMER AÑO",
+            materias: [
+              ["FÍSICA I Y II Y LABORATORIO", 2, 2, 4],
+              ["QUÍMICA GENERAL Y ORGÁNICA", 2, 2, 4],
+              ["ÁLGEBRA SUPERIOR Y LINEAL", 2, 2, 4],
+              ["CÁLCULO I-II", 2, 2, 4],
+              ["PROGRAMACIÓN Y ALGORITMOS", 2, 2, 4],
+              ["METODOLOGÍA DE LA INVESTIGACIÓN Y ESTADÍSTICA APLICADA", 2, 2, 4],
+              ["HISTORIA DEL MOVIMIENTO OBRERO I", 2, 0, 2],
+              ["FILOSOFÍA", 2, 0, 2],
+              ["INGLÉS TÉCNICO I", 1, 1, 2]
+            ]
+          },
+          {
+            periodo: "SEGUNDO AÑO",
+            materias: [
+              ["ECUACIONES DIFERENCIALES", 2, 2, 4],
+              ["BIOMECÁNICA Y BIOTERMOLOGÍA", 2, 2, 4],
+              ["FUNDAMENTOS DE LA INGENIERÍA BIOMÉDICA E INGENIERÍA CLÍNICA", 2, 2, 4],
+              ["BIOINFORMÁTICA Y MÉTODOS COMPUTACIONALES", 2, 2, 4],
+              ["CIRCUITOS ELÉCTRICOS, ELECTRÓNICA Y SENSORES", 2, 2, 4],
+              ["ANATOMÍA Y FISIOLOGÍA HUMANA", 4, 2, 6],
+              ["HISTORIA DEL MOVIMIENTO OBRERO II", 2, 0, 2],
+              ["ECONOMÍA POLÍTICA", 1, 1, 2],
+              ["INGLÉS TÉCNICO II", 1, 1, 2]
+            ]
+          },
+          {
+            periodo: "TERCER AÑO",
+            materias: [
+              ["BIOINSTRUMENTACIÓN, SIMULACIÓN Y MANTENIMIENTO DE EQUIPOS BIOMÉDICOS", 3, 3, 6],
+              ["MICROPROCESADORES Y PROCESAMIENTO DIGITAL DE SEÑALES BIOMÉDICAS", 2, 2, 4],
+              ["IMAGENOLOGÍA Y RADIOLOGÍA", 2, 2, 4],
+              ["SISTEMAS BIOMÉDICOS Y ANÁLISIS DE SEÑALES", 2, 2, 4],
+              ["ELECTRÓNICA PARA INGENIERÍA BIOMÉDICA", 2, 2, 4],
+              ["DISEÑO Y CÁLCULO DE INFRAESTRUCTURA HOSPITALARIA", 2, 2, 4],
+              ["FORMACIÓN SOCIAL BOLIVIANA", 2, 0, 2],
+              ["LEGISLACIÓN SOCIAL BOLIVIANA", 2, 0, 2],
+              ["POLÍTICA NACIONAL", 2, 0, 2]
+            ]
+          },
+          {
+            periodo: "CUARTO AÑO",
+            materias: [
+              ["INGENIERÍA DE REHABILITACIÓN Y RECUPERACIÓN", 2, 2, 4],
+              ["INGENIERÍA BIOMÉDICA, TELEMEDICINA Y TELEMETRÍA", 2, 2, 4],
+              ["SISTEMAS DE CONTROL EN INGENIERÍA BIOMÉDICA", 2, 2, 4],
+              ["INGENIERÍA DE TEJIDOS Y ÓRGANOS BIOARTIFICIALES", 2, 2, 4],
+              ["GESTIÓN DE MANTENIMIENTO HOSPITALARIO", 2, 2, 4],
+              ["ÉTICA Y GESTIÓN EN PROYECTOS DE DISEÑO BIOMÉDICO", 2, 1, 3],
+              ["PRÁCTICA - PRE PROFESIONAL EN INGENIERÍA BIOMÉDICA", 2, 2, 4],
+              ["POLÍTICA ECONÓMICA NACIONAL", 2, 0, 2],
+              ["TESIS POLÍTICA", 2, 0, 2],
+              ["DIRECCIÓN POLÍTICA", 2, 0, 2]
+            ]
+          }
+        ],
+        contactoHtml: `
+          "Edificio 1ro de Mayo" piso # 6 ubicado en Calle Sucre entre Uncía y 9 de Abril S/N.<br /><br />
+          <strong>Teléfono:</strong> 75461619
+        `,
+        placeholders: { nombre: "Ej. Rodrigo Flores Mamani", telefono: "Ej. 75461619" },
+        keywords: {
+          plan: ["plan", "materia", "ano", "biomecanica", "bioinstrumentacion", "calculo", "electronica", "telemedicina"],
+          campo: ["campo", "dispositivo", "protesis", "biotecnologia", "investigacion", "hospitalaria"],
+          modalidades: ["admision", "titulacion", "tesis", "proyecto", "psa", "cpu", "dirigido"]
+        }
+      }
+    };
+
+    let carreraActual = "litio";
+    let slideIndex = 0;
+
+    function renderDots(total, activeIdx) {
+      const dotsEl = document.getElementById("carouselDots");
+      dotsEl.innerHTML = Array.from({ length: total }, (_, i) => `
+        <button
+          type="button"
+          class="dot ${i === activeIdx ? "active" : ""}"
+          aria-label="Ir a imagen ${i + 1}"
+          onclick="irASlide(${i})"
+        ></button>
+      `).join("");
+    }
+
+    function actualizarSlideVisual() {
+      const slides = carreras[carreraActual].slides;
+      const imgEl = document.getElementById("carouselImg");
+      imgEl.style.opacity = "0.35";
+      setTimeout(() => {
+        imgEl.src = slides[slideIndex].src;
+        imgEl.alt = slides[slideIndex].caption;
+        document.getElementById("carouselCaption").textContent = slides[slideIndex].caption;
+        document.getElementById("slideCounter").textContent = `${slideIndex + 1} / ${slides.length}`;
+        imgEl.style.opacity = "1";
+      }, 90);
+      renderDots(slides.length, slideIndex);
+    }
+
+    function cambiarSlide(direccion) {
+      const slides = carreras[carreraActual].slides;
+      slideIndex = (slideIndex + direccion + slides.length) % slides.length;
+      actualizarSlideVisual();
+    }
+
+    function irASlide(idx) {
+      slideIndex = idx;
+      actualizarSlideVisual();
+    }
+
+    function renderReasons(containerId, items, startNum) {
+      document.getElementById(containerId).innerHTML = items.map((item, idx) => `
+        <article class="reason-card">
+          <span class="reason-num">0${startNum + idx}</span>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderPlan(planData) {
+      document.getElementById("curriculumContainer").innerHTML = planData.map(bloque => {
+        const totalHoras = bloque.materias.reduce((acc, m) => acc + Number(m[3] || 0), 0);
+        const filas = bloque.materias.map((m, idx) => `
+          <tr>
+            <td class="col-num">${idx + 1}</td>
+            <td class="col-subject">${m[0]}</td>
+            <td>${m[1]}</td>
+            <td>${m[2]}</td>
+            <td class="col-total"><strong>${m[3]}</strong></td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="plan-band">
+            <div class="plan-card">
+              <div class="plan-card-header" onclick="togglePlanCard(this)">
+                <div class="plan-header-left">
+                  <span class="check-badge">✓</span>
+                  <span>${bloque.periodo}</span>
+                </div>
+                <div class="plan-header-right">
+                  <span class="hours-pill">${totalHoras} hrs</span>
+                  <span class="chevron">▾</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="plan-table">
+                  <thead>
+                    <tr>
+                      <th>N°</th>
+                      <th>MATERIA</th>
+                      <th>TEORÍA</th>
+                      <th>PRÁCTICA</th>
+                      <th>TOTAL</th>
+                    </tr>
+                  </thead>
+                  <tbody>${filas}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function seleccionarCarrera(key, btnEl) {
+      if (!carreras[key]) return;
+      carreraActual = key;
+      slideIndex = 0;
+
+      const data = carreras[key];
+      document.body.className = data.themeClass;
+
+      document.querySelectorAll(".career-tab").forEach(tab => tab.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      document.title = `${data.title} - UNSXX`;
+      const logoImg = document.getElementById("careerLogo");
+      logoImg.style.display = "";
+      logoImg.src = data.logo;
+      document.getElementById("careerBadge").textContent = data.badge;
+      document.getElementById("careerTitle").textContent = data.title;
+      document.getElementById("careerSubtitle").textContent = data.subtitle;
+
+      document.getElementById("carouselImg").src = data.slides[0].src;
+      document.getElementById("carouselImg").alt = data.slides[0].caption;
+      document.getElementById("carouselCaption").textContent = data.slides[0].caption;
+      document.getElementById("slideCounter").textContent = `1 / ${data.slides.length}`;
+      renderDots(data.slides.length, 0);
+
+      document.getElementById("heroTag").textContent = data.heroTag;
+      document.getElementById("heroHeading").textContent = data.heroHeading;
+      document.getElementById("heroDescription").textContent = data.heroDescription;
+
+      document.getElementById("heroHighlights").innerHTML = (data.highlights || []).map(h => `
+        <div class="highlight-chip">
+          <span class="chip-label">${h.label}</span>
+          <strong class="chip-value">${h.value}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("whyHeading").textContent = data.whyHeading;
+
+      renderReasons("reasonsLeft", data.reasonsLeft, 1);
+      renderReasons("reasonsRight", data.reasonsRight, 3);
+      document.getElementById("sidePhotos").innerHTML = data.sidePhotos.map(img => `
+        <div class="gallery-photo-card">
+          <img src="${img.src}" alt="${img.alt}" />
+        </div>
+      `).join("");
+
+      document.getElementById("campoBand1Title").textContent = data.campo.band1Title;
+      document.getElementById("campoBand1Text").innerHTML = data.campo.band1Html;
+      document.getElementById("campoImg1").src = data.campo.img1.src;
+      document.getElementById("campoImg1").alt = data.campo.img1.alt;
+
+      document.getElementById("campoBand2Title").textContent = data.campo.band2Title;
+      document.getElementById("campoBand2Text").innerHTML = data.campo.band2Html;
+      document.getElementById("campoImg2").src = data.campo.img2.src;
+      document.getElementById("campoImg2").alt = data.campo.img2.alt;
+
+      document.getElementById("admisionList").innerHTML = data.modalidades.admision.map((item, i) => `
+        <div class="info-pill-card light">
+          <span class="pill-index">0${i + 1}</span>
+          <span>${item}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("titulacionList").innerHTML = data.modalidades.titulacion.map((item, i) => `
+        <div class="info-pill-card outlined">
+          <span class="pill-index accent">0${i + 1}</span>
+          <span>${item}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("modalImg1").src = data.modalidades.img1.src;
+      document.getElementById("modalImg1").alt = data.modalidades.img1.alt;
+      document.getElementById("modalImg2").src = data.modalidades.img2.src;
+      document.getElementById("modalImg2").alt = data.modalidades.img2.alt;
+
+      renderPlan(data.plan);
+
+      document.getElementById("footerContact").innerHTML = data.contactoHtml;
+      document.getElementById("modalCareerSubtitle").textContent = `${data.title} - UNSXX`;
+      document.getElementById("inscNombre").placeholder = data.placeholders.nombre;
+      document.getElementById("inscTelefono").placeholder = data.placeholders.telefono;
+      document.getElementById("inscModalidad").innerHTML = data.modalidades.admision.map(mod => `
+        <option>${mod.replace(/\.$/, "")}</option>
+      `).join("");
+
+      cambiarVista("inicio", document.querySelector(".sub-nav-btn"));
+    }
+
+    function cambiarVista(vistaId, btnElement) {
+      document.querySelectorAll(".tab-view").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("view-" + vistaId).classList.add("active");
+
+      document.querySelectorAll(".sub-nav-btn").forEach(btn => btn.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
+    }
+
+    function irAPlan() {
+      const planBtn = document.querySelectorAll(".sub-nav-btn")[3];
+      cambiarVista("plan", planBtn);
+      document.getElementById("view-plan").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function togglePlanCard(headerEl) {
+      const card = headerEl.closest(".plan-card");
+      if (card) card.classList.toggle("collapsed");
+    }
+
+    function normalizarTexto(texto) {
+      return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function ejecutarBusqueda() {
+      const q = normalizarTexto(document.getElementById("searchInput").value);
+      if (!q) return;
+
+      const kw = carreras[carreraActual].keywords;
+      const navBtns = document.querySelectorAll(".sub-nav-btn");
+
+      if (kw.plan.some(term => q.includes(term))) {
+        cambiarVista("plan", navBtns[3]);
+      } else if (kw.campo.some(term => q.includes(term))) {
+        cambiarVista("campo", navBtns[2]);
+      } else if (kw.modalidades.some(term => q.includes(term))) {
+        cambiarVista("modalidades", navBtns[1]);
+      } else {
+        cambiarVista("inicio", navBtns[0]);
+      }
+    }
+
+    function buscarContenido(e) {
+      if (e.key === "Enter") ejecutarBusqueda();
+    }
+
+    function abrirModal() {
+      document.getElementById("inscripcionModal").classList.add("open");
+    }
+
+    function cerrarModal() {
+      document.getElementById("inscripcionModal").classList.remove("open");
+    }
+
+    function cerrarModalFondo(e) {
+      if (e.target.id === "inscripcionModal") cerrarModal();
+    }
+
+    function enviarInscripcion(e) {
+      e.preventDefault();
+      alert(`¡Pre-inscripción registrada con éxito para ${carreras[carreraActual].title}!`);
+      cerrarModal();
+    }
+
+    seleccionarCarrera("litio", document.querySelector('.career-tab[data-career="litio"]'));
+  </script>
+</body>
+</html>
